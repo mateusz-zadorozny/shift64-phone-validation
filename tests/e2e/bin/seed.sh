@@ -21,6 +21,15 @@ seed_instance() {
 	instance="$1"
 	wp() { npx --no-install wp-env run "$instance" wp "$@"; }
 
+	echo "seed: [$instance] plugin is active"
+	# wp-env can report a finished setup with the plugin left inactive (a failed
+	# `wp plugin activate` exits 0, see mu-plugins/shift64-e2e-no-wc-setup-redirect.php).
+	# Stop here instead of letting every spec time out against a store without it.
+	if ! wp eval 'exit( defined( "SHIFT64_PHONE_VALIDATION_VERSION" ) ? 0 : 1 );' >/dev/null; then
+		echo "seed: [$instance] the plugin is not active - wp-env did not activate it" >&2
+		exit 1
+	fi
+
 	echo "seed: [$instance] store settings"
 	wp rewrite structure '/%postname%/' --hard >/dev/null
 	wp option update woocommerce_coming_soon no >/dev/null
