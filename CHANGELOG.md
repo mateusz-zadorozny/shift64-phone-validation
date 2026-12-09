@@ -1,3 +1,10 @@
+# [2.3.0](https://github.com/mateusz-zadorozny/shift64-phone-validation/compare/v2.2.1...v2.3.0) (2026-12-09)
+
+
+### Features
+
+* **admin:** add Settings link and redirect to settings after activation ([#63](https://github.com/mateusz-zadorozny/shift64-phone-validation/issues/63)) ([daaeeda](https://github.com/mateusz-zadorozny/shift64-phone-validation/commit/daaeeda92dd8446b99fd46216170d6c6749b6da1))
+
 ## [2.2.1](https://github.com/mateusz-zadorozny/shift64-phone-validation/compare/v2.2.0...v2.2.1) (2026-12-09)
 
 

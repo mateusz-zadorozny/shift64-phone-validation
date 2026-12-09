@@ -4,7 +4,7 @@ Tags: phone validation, phone number, woocommerce, checkout, validation
 Requires at least: 7.1
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 2.2.1
+Stable tag: 2.3.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -111,6 +111,9 @@ It was installed from a copy of the source code (such as a ZIP of the GitHub rep
 
 == Changelog ==
 
+= 2.3.0 =
+* New: Add Settings link and redirect to settings after activation.
+
 = 2.2.1 =
 * Fix: Bump giggsey/libphonenumber-for-php-lite from 9.0.41 to 9.0.42.
 
@@ -137,9 +140,6 @@ It was installed from a copy of the source code (such as a ZIP of the GitHub rep
 
 = 2.0.2 =
 * Fix: Load the checkout script for the page being viewed.
-
-= 2.0.1 =
-* Fix: Rename the plugin to SHIFT64 Phone Validation for WooCommerce.
 
 Older releases: [full changelog on GitHub](https://github.com/mateusz-zadorozny/shift64-phone-validation/blob/master/CHANGELOG.md).
 
