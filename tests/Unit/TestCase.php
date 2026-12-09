@@ -54,6 +54,7 @@ abstract class TestCase extends PHPUnitTestCase {
 		$GLOBALS['shift64_test_user_id']          = 1;
 		$GLOBALS['shift64_test_doing_ajax']       = false;
 		$GLOBALS['shift64_test_rest_request']     = false;
+		$GLOBALS['shift64_test_available_languages'] = array( 'pl_PL', 'de_DE' );
 	}
 
 	protected function set_option( string $key, string $value ): void {

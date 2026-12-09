@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2024-01-28 00:00:00+00:00\n"
-"PO-Revision-Date: 2026-10-18T07:13:43+00:00\n"
+"PO-Revision-Date: 2026-12-09T11:16:04+00:00\n"
 "Language: en_US\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
@@ -51,7 +51,7 @@ msgstr "SHIFT64 Phone Validation for WooCommerce requires WordPress %1$s or late
 msgid "SHIFT64 Phone Validation for WooCommerce requires WooCommerce to be installed and activated."
 msgstr "SHIFT64 Phone Validation for WooCommerce requires WooCommerce to be installed and activated."
 
-#: src/Admin/PluginScreen.php:86
+#: src/Admin/PluginScreen.php:90
 msgid "Settings"
 msgstr "Settings"
 
