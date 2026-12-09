@@ -203,6 +203,9 @@ if ( ! function_exists( 'get_locale' ) ) {
 	function wp_unslash( $value ) {
 		return $value;
 	}
+	function sanitize_key( $key ) {
+		return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+	}
 	function wp_parse_url( $url, $component = -1 ) {
 		return parse_url( $url, $component );
 	}
@@ -294,6 +297,84 @@ if ( ! function_exists( 'wp_add_inline_script' ) ) {
 if ( ! function_exists( 'wp_json_encode' ) ) {
 	function wp_json_encode( $data, $options = 0, $depth = 512 ) {
 		return json_encode( $data, $options, $depth );
+	}
+}
+
+// --- Stubs used by the Plugins screen tests -----------------------------------
+// add_filter() records each registration in $GLOBALS['shift64_test_actions'] like
+// add_action(), transients live in $GLOBALS['shift64_test_transients'] (name => value),
+// get_current_user_id() reports $GLOBALS['shift64_test_user_id'], wp_doing_ajax()
+// reports $GLOBALS['shift64_test_doing_ajax'] and wp_is_serving_rest_request()
+// reports $GLOBALS['shift64_test_rest_request'].
+$GLOBALS['shift64_test_transients']   = array();
+$GLOBALS['shift64_test_rest_request'] = false;
+$GLOBALS['shift64_test_user_id']      = 1;
+$GLOBALS['shift64_test_doing_ajax']   = false;
+
+if ( ! defined( 'SHIFT64_PHONE_VALIDATION_FILE' ) ) {
+	define( 'SHIFT64_PHONE_VALIDATION_FILE', dirname( __DIR__, 2 ) . '/shift64-phone-validation.php' );
+}
+
+if ( ! function_exists( 'add_filter' ) ) {
+	function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
+		return add_action( $hook, $callback, $priority, $accepted_args );
+	}
+}
+
+if ( ! function_exists( 'plugin_basename' ) ) {
+	function plugin_basename( $file ) {
+		return basename( dirname( $file ) ) . '/' . basename( $file );
+	}
+}
+
+if ( ! function_exists( 'admin_url' ) ) {
+	function admin_url( $path = '' ) {
+		return 'https://shop.test/wp-admin/' . $path;
+	}
+}
+
+if ( ! function_exists( 'esc_url' ) ) {
+	function esc_url( $url ) {
+		return str_replace( '&', '&#038;', $url );
+	}
+}
+
+if ( ! function_exists( 'set_transient' ) ) {
+	function set_transient( $transient, $value, $expiration = 0 ) {
+		// Without an object cache WordPress stores transients as option rows and reads them back as strings.
+		$GLOBALS['shift64_test_transients'][ $transient ] = (string) $value;
+		return true;
+	}
+}
+
+if ( ! function_exists( 'get_transient' ) ) {
+	function get_transient( $transient ) {
+		return $GLOBALS['shift64_test_transients'][ $transient ] ?? false;
+	}
+}
+
+if ( ! function_exists( 'delete_transient' ) ) {
+	function delete_transient( $transient ) {
+		unset( $GLOBALS['shift64_test_transients'][ $transient ] );
+		return true;
+	}
+}
+
+if ( ! function_exists( 'get_current_user_id' ) ) {
+	function get_current_user_id() {
+		return $GLOBALS['shift64_test_user_id'];
+	}
+}
+
+if ( ! function_exists( 'wp_is_serving_rest_request' ) ) {
+	function wp_is_serving_rest_request() {
+		return $GLOBALS['shift64_test_rest_request'];
+	}
+}
+
+if ( ! function_exists( 'wp_doing_ajax' ) ) {
+	function wp_doing_ajax() {
+		return $GLOBALS['shift64_test_doing_ajax'];
 	}
 }
 

@@ -8,7 +8,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "POT-Creation-Date: 2026-10-12T16:19:04+00:00\n"
-"PO-Revision-Date: 2026-10-17T15:30:21+00:00\n"
+"PO-Revision-Date: 2026-12-09T11:16:04+00:00\n"
 "Language: es_MX\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: WP-CLI 2.12.0\n"
@@ -52,6 +52,10 @@ msgstr "SHIFT64 Validación de teléfonos para WooCommerce requiere WordPress %1
 #: src/Admin/DependencyChecker.php:122
 msgid "SHIFT64 Phone Validation for WooCommerce requires WooCommerce to be installed and activated."
 msgstr "SHIFT64 Validación de teléfonos para WooCommerce requiere que WooCommerce esté instalado y activado."
+
+#: src/Admin/PluginScreen.php:90
+msgid "Settings"
+msgstr "Ajustes"
 
 #: src/Admin/Settings.php:54
 msgid "Phone Validation"
@@ -949,38 +953,38 @@ msgstr "Zambia"
 msgid "Zimbabwe"
 msgstr "Zimbabue"
 
-#: src/Checkout/ErrorMessages.php:67
+#: src/Checkout/ErrorMessages.php:83
 msgid "Shipping phone number must contain country prefix."
 msgstr "El número de teléfono de envío debe incluir el prefijo del país."
 
-#: src/Checkout/ErrorMessages.php:68
+#: src/Checkout/ErrorMessages.php:84
 msgid "Please enter a valid shipping phone number."
 msgstr "Ingrese un número de teléfono de envío válido."
 
-#: src/Checkout/ErrorMessages.php:71
+#: src/Checkout/ErrorMessages.php:87
 msgid "Phone number must contain country prefix."
 msgstr "El número de teléfono debe incluir el prefijo del país."
 
-#: src/Checkout/ErrorMessages.php:72
+#: src/Checkout/ErrorMessages.php:88
 msgid "Please enter a valid phone number."
 msgstr "Ingrese un número de teléfono válido."
 
-#: src/Checkout/ErrorMessages.php:110
+#: src/Checkout/ErrorMessages.php:131
 msgid "Shipping phone"
 msgstr "Teléfono de envío"
 
-#: src/Checkout/ErrorMessages.php:111
+#: src/Checkout/ErrorMessages.php:132
 msgid "Billing phone"
 msgstr "Teléfono de facturación"
 
 #. translators: %s: field label (Billing phone or Shipping phone)
-#: src/Checkout/ErrorMessages.php:115
+#: src/Checkout/ErrorMessages.php:136
 #, php-format
 msgid "%s must contain country prefix."
 msgstr "El campo «%s» debe incluir el prefijo del país."
 
 #. translators: %s: field label (Billing phone or Shipping phone)
-#: src/Checkout/ErrorMessages.php:118
+#: src/Checkout/ErrorMessages.php:139
 #, php-format
 msgid "%s is not a valid phone number."
 msgstr "El campo «%s» no es un número de teléfono válido."
