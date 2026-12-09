@@ -1,3 +1,10 @@
+## [2.2.1](https://github.com/mateusz-zadorozny/shift64-phone-validation/compare/v2.2.0...v2.2.1) (2026-12-09)
+
+
+### Bug Fixes
+
+* **deps:** bump giggsey/libphonenumber-for-php-lite from 9.0.41 to 9.0.42 ([#64](https://github.com/mateusz-zadorozny/shift64-phone-validation/issues/64)) ([def1bc8](https://github.com/mateusz-zadorozny/shift64-phone-validation/commit/def1bc82c000409ac25372c7bcabec8e427fabbb))
+
 # [2.2.0](https://github.com/mateusz-zadorozny/shift64-phone-validation/compare/v2.1.0...v2.2.0) (2026-11-17)
 
 
