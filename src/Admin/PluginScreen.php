@@ -55,11 +55,29 @@ class PluginScreen {
 		// Network activation covers many sites, WP-CLI has no browser to redirect, and an
 		// AJAX or REST activation (the Add Plugins cards, installers) keeps the user where
 		// they are.
-		if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_is_serving_rest_request() ) {
+		if ( $network_wide || ( defined( 'WP_CLI' ) && WP_CLI ) || wp_doing_ajax() || wp_is_serving_rest_request() || self::is_bulk_activation() ) {
 			return;
 		}
 
 		set_transient( self::REDIRECT_TRANSIENT, get_current_user_id(), 30 );
+	}
+
+	/**
+	 * Whether the current request is the Plugins screen's bulk "Activate" action.
+	 * WordPress runs the activation hook for every selected plugin in that request.
+	 *
+	 * @return bool
+	 */
+	private static function is_bulk_activation(): bool {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- WordPress verified the bulk-plugins nonce before activating; this only reads the action name.
+		foreach ( array( 'action', 'action2' ) as $key ) {
+			if ( isset( $_REQUEST[ $key ] ) && 'activate-selected' === sanitize_key( wp_unslash( $_REQUEST[ $key ] ) ) ) {
+				return true;
+			}
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
+
+		return false;
 	}
 
 	/**
@@ -105,8 +123,19 @@ class PluginScreen {
 		// Only the page WordPress redirects to after a single activation
 		// (plugins.php?activate=true); bulk activation adds activate-multi instead.
 		// Any other admin page, form post or AJAX call is left alone.
+		if ( 'plugins.php' !== $pagenow ) {
+			return false;
+		}
+
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- read-only flags WordPress sets on its own redirect.
-		if ( 'plugins.php' !== $pagenow || ! isset( $_GET['activate'] ) || isset( $_GET['activate-multi'] ) ) {
+		if ( isset( $_GET['activate-multi'] ) ) {
+			// A bulk activation that included this plugin: drop any leftover request, so
+			// the next single activation of another plugin is not sent to this tab.
+			delete_transient( self::REDIRECT_TRANSIENT );
+			return false;
+		}
+
+		if ( ! isset( $_GET['activate'] ) ) {
 			return false;
 		}
 		// phpcs:enable WordPress.Security.NonceVerification.Recommended

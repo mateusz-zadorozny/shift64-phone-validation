@@ -21,7 +21,7 @@ class PluginScreenTest extends TestCase {
 	}
 
 	protected function tearDown(): void {
-		unset( $_GET['activate'], $_GET['activate-multi'], $GLOBALS['pagenow'] );
+		unset( $_GET['activate'], $_GET['activate-multi'], $_REQUEST['action'], $_REQUEST['action2'], $GLOBALS['pagenow'] );
 		parent::tearDown();
 	}
 
@@ -94,6 +94,32 @@ class PluginScreenTest extends TestCase {
 		$_GET['activate-multi'] = 'true';
 
 		$this->assertFalse( PluginScreen::should_redirect_after_activation() );
+	}
+
+	public function test_bulk_activation_does_not_ask_for_a_redirect(): void {
+		// plugins.php POST with action=activate-selected (or action2 from the bottom bulk menu).
+		foreach ( array( 'action', 'action2' ) as $key ) {
+			$_REQUEST[ $key ] = 'activate-selected';
+			PluginScreen::on_activation( false );
+			unset( $_REQUEST[ $key ] );
+
+			$this->assertSame( array(), $GLOBALS['shift64_test_transients'], $key );
+		}
+	}
+
+	public function test_another_plugin_activated_after_a_bulk_activation_is_not_redirected(): void {
+		// Regression (QA on #63): a request left behind by a bulk activation sent the next
+		// single activation of any other plugin to this plugin's settings tab.
+		PluginScreen::on_activation( false );
+		unset( $_GET['activate'] );
+		$_GET['activate-multi'] = 'true';
+		$this->assertFalse( PluginScreen::should_redirect_after_activation() );
+
+		// Then another plugin is activated from its row: plugins.php?activate=true.
+		unset( $_GET['activate-multi'] );
+		$_GET['activate'] = 'true';
+		$this->assertFalse( PluginScreen::should_redirect_after_activation() );
+		$this->assertSame( array(), $GLOBALS['shift64_test_transients'] );
 	}
 
 	public function test_other_admin_pages_are_never_redirected(): void {

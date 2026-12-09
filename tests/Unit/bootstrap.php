@@ -203,6 +203,9 @@ if ( ! function_exists( 'get_locale' ) ) {
 	function wp_unslash( $value ) {
 		return $value;
 	}
+	function sanitize_key( $key ) {
+		return preg_replace( '/[^a-z0-9_\-]/', '', strtolower( (string) $key ) );
+	}
 	function wp_parse_url( $url, $component = -1 ) {
 		return parse_url( $url, $component );
 	}
